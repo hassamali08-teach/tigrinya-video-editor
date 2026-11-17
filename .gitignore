@@ -1,0 +1,20 @@
+# Secrets: each person keeps their own keys in .env
+.env
+
+# Fonts are downloaded by scripts/setup.py (not redistributed here)
+fonts/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Media / outputs
+*.mp4
+*.mov
+*.mkv
+*.m4a
+*.mp3
+*.wav
+*.flac
+*.transcript.json

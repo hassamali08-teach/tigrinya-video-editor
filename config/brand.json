@@ -1,0 +1,52 @@
+{
+  "_note": "Aklilu channel brand settings, from the client's 'Visual Direction for the AI Video Editor' brief (v1, 16 Nov 2026). render.py reads this file.",
+  "channel_name": "Aklilu",
+  "website": "aklilu.co",
+  "youtube_handle": "@AkliluH.michael",
+  "presenter_name_tigrinya": "ኣኽሊሉ",
+  "banned_names": [
+    "Gzena TV"
+  ],
+  "colors": {
+    "brand": "#0172F2",
+    "white": "#FFFFFF",
+    "ink": "#111111",
+    "light_grey": "#F2F4F7",
+    "muted": "#5F6670",
+    "line": "#D6DBE2"
+  },
+  "fonts": {
+    "tigrinya": "fonts/GeezAble.ttf",
+    "tigrinya_fallback": "fonts/NotoSansEthiopic.ttf",
+    "latin": "fonts/Inter.ttf"
+  },
+  "line_height": 1.35,
+  "end_screen": {
+    "seconds": 5,
+    "cta": "ሰብስክራይብ ግበሩ"
+  },
+  "music": {
+    "default_mixkit_id": 623,
+    "gain_db": -13
+  },
+  "spelling_overrides": {
+    "ኣክሊሉ": "ኣኽሊሉ",
+    "ንግዲ": "ቢዝነስ",
+    "ኡጋንዳ": "ዩጋንዳ",
+    "webinar": "ትምህርቲ",
+    "ዌቢናር": "ትምህርቲ"
+  },
+  "people_search_terms": [
+    "Eritrean",
+    "Ethiopian",
+    "Habesha",
+    "East African",
+    "African",
+    "Black"
+  ],
+  "higgsfield": {
+    "video_model": "kling-video/v3.0/std/text-to-video",
+    "image_model": "higgsfield-ai/soul/v2/standard",
+    "_note": "Endpoint ids from docs.higgsfield.ai. Change here if the client prefers another model available on his account."
+  }
+}
