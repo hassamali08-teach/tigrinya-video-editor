@@ -63,13 +63,24 @@ renders video).
 
 ### A3. Put the editor (the "skill") on your computer
 
-You will receive an invitation to a private GitHub page for the editor.
+You receive the editor in one of two ways. Follow the one that matches.
 
-1. Accept the GitHub invitation (sign in or create a free GitHub account if asked).
-2. On the editor's GitHub page, click the green **Code** button, then **Download ZIP**.
-3. Open (extract) the ZIP file. You get a folder called something like
+**Option 1: you received a ZIP file directly** (by email, WhatsApp, Google Drive...)
+1. Save `tigrinya-video-editor.zip` and open (extract) it. You get a folder named
+   exactly `tigrinya-video-editor`. Don't rename it.
+2. Continue with step 4 below.
+
+**Option 2: you received a GitHub invitation** (recommended: updates are easier)
+1. If you don't have a GitHub account yet: go to **github.com**, click **Sign up**, and
+   create a free account. Send your GitHub username to the developer, who will invite you.
+2. Accept the invitation from the email GitHub sends you (or at github.com/notifications).
+3. On the editor's GitHub page, click the green **Code** button, then **Download ZIP**.
+   Open (extract) it. You get a folder called something like
    `tigrinya-video-editor-main`. **Rename it to exactly:** `tigrinya-video-editor`
-4. Move that folder into your Claude skills folder:
+
+**Then, for both options:**
+
+4. Move the `tigrinya-video-editor` folder into your Claude skills folder:
 
    **Windows:** `C:\Users\<your name>\.claude\skills\`
    - In File Explorer, paste `%USERPROFILE%\.claude` into the address bar and press Enter.
@@ -254,5 +265,5 @@ unnatural, but please watch for anything that looks wrong and ask for a replacem
 
 ## Updating the editor
 
-When you receive an update: download the new ZIP, and replace the files in
+When you receive an update (a new ZIP, or a new download from GitHub), replace the files in
 `.claude/skills/tigrinya-video-editor` **except your `.env` file** (keep it, it has your keys).
