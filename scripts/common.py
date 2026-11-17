@@ -53,6 +53,20 @@ def env_key(name: str) -> str:
     return os.environ.get(name, "").strip()
 
 
+def higgsfield_credentials() -> str:
+    """Return Higgsfield credentials as "KEY_ID:KEY_SECRET", or "" if not set.
+    Accepts the single combined key the Higgsfield Console now shows (HIGGSFIELD_API_KEY,
+    or pasted into either line), or the older separate HIGGSFIELD_API_KEY_ID / _SECRET."""
+    combined = env_key("HIGGSFIELD_API_KEY")
+    kid, sec = env_key("HIGGSFIELD_API_KEY_ID"), env_key("HIGGSFIELD_API_KEY_SECRET")
+    for v in (combined, kid, sec):
+        if ":" in v:
+            return v
+    if kid and sec:
+        return f"{kid}:{sec}"
+    return ""
+
+
 def need_ffmpeg() -> None:
     for tool in ("ffmpeg", "ffprobe"):
         if shutil.which(tool) is None:

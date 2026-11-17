@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
-from common import FONTS_DIR, SKILL_DIR, UA, env_key, utf8_console  # noqa: E402
+from common import FONTS_DIR, SKILL_DIR, UA, env_key, higgsfield_credentials, utf8_console  # noqa: E402
 
 FONTS = {
     # file name: (url, licence url, note)
@@ -145,20 +145,20 @@ def check_keys():
                 bad(f"ElevenLabs check returned HTTP {e.code}", "Try again later")
         except Exception as e:
             bad(f"cannot reach ElevenLabs: {e}", "Check the internet connection")
-    hid, hsec = env_key("HIGGSFIELD_API_KEY_ID"), env_key("HIGGSFIELD_API_KEY_SECRET")
-    if not hid or not hsec:
-        bad("Higgsfield API key ID / secret are empty",
-            "Create an API key at console.higgsfield.ai and paste the key ID and secret into .env")
+    cred = higgsfield_credentials()
+    if not cred:
+        bad("Higgsfield key is empty",
+            "Create an API key at console.higgsfield.ai and paste it after HIGGSFIELD_API_KEY= in .env")
     else:
         # free check: usage analytics needs valid credentials but generates nothing
         req = urllib.request.Request("https://api.higgsfield.ai/models/usage",
-                                     headers={"Authorization": f"Key {hid}:{hsec}", **UA})
+                                     headers={"Authorization": f"Key {cred}", **UA})
         try:
             urllib.request.urlopen(req, timeout=30)
             ok("Higgsfield key accepted (nothing generated)")
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
-                bad("Higgsfield rejected the key", "Check HIGGSFIELD_API_KEY_ID and HIGGSFIELD_API_KEY_SECRET in .env")
+                bad("Higgsfield rejected the key", "Check HIGGSFIELD_API_KEY in .env (paste the whole key, no spaces)")
             else:
                 ok(f"Higgsfield key accepted (usage check answered HTTP {e.code})")
         except Exception as e:

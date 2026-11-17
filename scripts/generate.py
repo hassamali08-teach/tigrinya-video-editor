@@ -18,7 +18,8 @@ clip; the renderer adds a slow push-in). Use "hf_<id>" as the clip id in plan.js
 A contact sheet of all generated clips is written to PROJECT_DIR/stock/generated.jpg:
 LOOK AT IT and reject anything uncanny, with wrong skin tones, garbled text, or wrong flags.
 
-Keys (in .env): HIGGSFIELD_API_KEY_ID and HIGGSFIELD_API_KEY_SECRET (console.higgsfield.ai).
+Key (in .env): HIGGSFIELD_API_KEY, the key from console.higgsfield.ai (older separate
+HIGGSFIELD_API_KEY_ID / HIGGSFIELD_API_KEY_SECRET also work).
 Generation is paid from the Higgsfield API balance; failed or moderated jobs are not charged.
 """
 from __future__ import annotations
@@ -35,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import UA, env_key, fail, load_brand, need_ffmpeg, utf8_console  # noqa: E402
+from common import UA, fail, higgsfield_credentials, load_brand, need_ffmpeg, utf8_console  # noqa: E402
 
 API = "https://api.higgsfield.ai"
 STYLE = ("Photorealistic documentary footage, natural light, realistic natural skin tones and hair, "
@@ -43,11 +44,11 @@ STYLE = ("Photorealistic documentary footage, natural light, realistic natural s
 
 
 def auth():
-    kid, sec = env_key("HIGGSFIELD_API_KEY_ID"), env_key("HIGGSFIELD_API_KEY_SECRET")
-    if not kid or not sec:
-        fail("HIGGSFIELD_API_KEY_ID / HIGGSFIELD_API_KEY_SECRET are not set in the skill's .env "
-             "(create them at console.higgsfield.ai -> API keys).")
-    return {"Authorization": f"Key {kid}:{sec}"}
+    cred = higgsfield_credentials()
+    if not cred:
+        fail("The Higgsfield key is not set in the skill's .env: paste it after HIGGSFIELD_API_KEY= "
+             "(create it at console.higgsfield.ai -> API keys).")
+    return {"Authorization": f"Key {cred}"}
 
 
 def call(method, url, body=None, idem=None, timeout=60):
@@ -66,7 +67,7 @@ def call(method, url, body=None, idem=None, timeout=60):
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")[:500]
         if e.code == 401:
-            fail("Higgsfield rejected the API key (401). Check HIGGSFIELD_API_KEY_ID / _SECRET in .env.")
+            fail("Higgsfield rejected the API key (401). Check HIGGSFIELD_API_KEY in .env.")
         if e.code == 402:
             fail("Higgsfield API balance is too low. Top up at console.higgsfield.ai (Billing).")
         raise RuntimeError(f"HTTP {e.code}: {detail}")

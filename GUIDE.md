@@ -111,8 +111,8 @@ never share them, never paste them into the Claude chat. You need **both** befor
 You use your existing Higgsfield account; the API part is managed in the **Higgsfield Console**.
 1. Go to **console.higgsfield.ai** and sign in with your Higgsfield account.
 2. Open the **API keys** section and create a new key. Give it a name like `video editor`.
-3. You get two values: a **key ID** and a **secret**. Copy both somewhere safe right away;
-   the secret is shown only once.
+3. Copy the key that is shown. It is shown only once, so copy it right away.
+   (Older keys came as two parts, a key ID and a secret: those still work, see below.)
 4. Check the **billing / balance** section of the Console. The API is pay-as-you-go: you
    add funds to an API balance and each generated clip is paid from it. Your Higgsfield
    app subscription may not include API usage, so make sure the API balance has funds.
@@ -126,8 +126,7 @@ You use your existing Higgsfield account; the API part is managed in the **Higgs
 4. Paste each value right after its `=` sign, with no spaces:
    ```
    ELEVENLABS_API_KEY=sk_your_elevenlabs_key
-   HIGGSFIELD_API_KEY_ID=your_higgsfield_key_id
-   HIGGSFIELD_API_KEY_SECRET=your_higgsfield_secret
+   HIGGSFIELD_API_KEY=your_higgsfield_key
    ```
    Leave `PEXELS_API_KEY=` empty (it's an optional extra).
 5. Save and close.
@@ -256,7 +255,7 @@ unnatural, but please watch for anything that looks wrong and ask for a replacem
 | Claude doesn't seem to know the editor | Check the folder is exactly `.claude/skills/tigrinya-video-editor` with `SKILL.md` directly inside. Restart the Claude app. |
 | "ffmpeg not found" or "Python not found" | Do step A2 again, then restart the Claude app. |
 | "ElevenLabs rejected the key" | Make a new key with Speech to Text access (step A4) and paste it into `.env`. |
-| "Higgsfield rejected the key" | Check the key ID and secret in `.env` (no spaces, nothing swapped). If unsure, create a new key in the Console. |
+| "Higgsfield rejected the key" | Check the key in `.env` (whole key, no spaces). If unsure, create a new key in the Console. |
 | "Higgsfield API balance is too low" | Add funds to the API balance at console.higgsfield.ai, then ask Claude to continue. |
 | Wrong Tigrinya word on screen | Tell Claude the correct word: *"On the chapter card, write ... instead of ..."* |
 | A stock clip doesn't fit | Tell Claude: *"Replace the clip at 0:45 with something about ..."* |
