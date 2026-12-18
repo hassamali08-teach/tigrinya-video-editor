@@ -10,6 +10,7 @@ fonts (downloaded from their official sources), and the API keys in .env.
 from __future__ import annotations
 
 import importlib
+import json
 import platform
 import shutil
 import subprocess
@@ -145,10 +146,34 @@ def check_keys():
                 bad(f"ElevenLabs check returned HTTP {e.code}", "Try again later")
         except Exception as e:
             bad(f"cannot reach ElevenLabs: {e}", "Check the internet connection")
+    gk = env_key("GEMINI_API_KEY")
+    if not gk:
+        bad("GEMINI_API_KEY is empty (Google AI visuals: Nano Banana Pro + video)",
+            "Create a key in Google AI Studio (aistudio.google.com -> Get API key), turn on billing, "
+            "and paste it after GEMINI_API_KEY= in .env")
+    else:
+        # free check: listing models needs a valid key but generates nothing
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000",
+                                     headers={"x-goog-api-key": gk, **UA})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                names = {m.get("name", "").split("/")[-1] for m in json.loads(r.read()).get("models", [])}
+            v = json.loads((SKILL_DIR / "config" / "brand.json").read_text(encoding="utf-8")).get("visuals", {})
+            missing = [m for m in (v.get("google_image_model"), v.get("google_video_model")) if m and names and m not in names]
+            ok("Google AI Studio key accepted (nothing generated)")
+            if missing:
+                print(f"  [WARN] Google does not list these models for this key: {', '.join(missing)}.\n"
+                      "         -> They may be renamed or retired; check ai.google.dev and update config/brand.json 'visuals'.")
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 401, 403):
+                bad("Google rejected the GEMINI_API_KEY", "Check the key in .env (whole key, no spaces) or create a new one in AI Studio")
+            else:
+                bad(f"Google key check returned HTTP {e.code}", "Try again later")
+        except Exception as e:
+            bad(f"cannot reach Google: {e}", "Check the internet connection")
     cred = higgsfield_credentials()
     if not cred:
-        bad("Higgsfield key is empty",
-            "Create an API key at console.higgsfield.ai and paste it after HIGGSFIELD_API_KEY= in .env")
+        print("  [INFO] No Higgsfield key: fine, Higgsfield is only the backup for AI visuals.")
     else:
         # free check: usage analytics needs valid credentials but generates nothing
         req = urllib.request.Request("https://api.higgsfield.ai/models/usage",

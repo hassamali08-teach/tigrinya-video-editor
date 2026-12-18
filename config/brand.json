@@ -48,5 +48,24 @@
     "video_model": "kling-video/v3.0/std/text-to-video",
     "image_model": "higgsfield-ai/soul/v2/standard",
     "_note": "Endpoint ids from docs.higgsfield.ai. Change here if the client prefers another model available on his account."
+  },
+  "visuals": {
+    "_note": "AI visuals. default_provider: 'google' (Nano Banana Pro + video model) or 'higgsfield' (backup). Model names and prices from ai.google.dev (Dec 2026); update here if Google renames a model or changes prices.",
+    "default_provider": "google",
+    "google_image_model": "gemini-3-pro-image",
+    "google_video_model": "gemini-omni-1.2-flash",
+    "video_resolution": "1080p",
+    "video_default_seconds": 6,
+    "max_video_clips_per_video": 3,
+    "reference_photos_folder": "",
+    "reference_photos_per_request": 5,
+    "price_usd": {
+      "image": 0.134,
+      "reference_photo": 0.0011,
+      "video_per_second": {
+        "720p": 0.07,
+        "1080p": 0.104
+      }
+    }
   }
 }

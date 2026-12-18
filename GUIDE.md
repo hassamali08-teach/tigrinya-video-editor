@@ -13,13 +13,15 @@ put the raw video in a folder, ask Claude to edit it, and collect the finished f
 | A computer | Windows 10/11 or a Mac. About 10 GB free space. |
 | Claude | A paid Claude plan (Pro or Max) and the **Claude desktop app**. The website and the phone app cannot do this: the editor must run on your computer. |
 | ElevenLabs account | For the Tigrinya transcription. A paid plan is recommended for regular use. |
-| Higgsfield account | For AI-generated footage of East African people. The editor uses Higgsfield's **API**, which is paid from a separate **API balance** in the Higgsfield Console (see step A4). |
+| Google AI Studio API key | For AI images (Nano Banana Pro) and short AI video clips of people who look like your audience. Billing must be on; set a monthly spending limit (see step A4). |
+| Reference photos | A folder of photos of people who look like your audience. Every AI image uses them (step A5). |
+| Higgsfield account (optional) | Backup for AI visuals. Uses Higgsfield's **API**, paid from a separate **API balance** in the Higgsfield Console. |
 | Internet | For transcription and downloading stock footage. |
 
 Your videos stay on your computer. Only the sound is sent to ElevenLabs for transcription, and only short text
-descriptions of the shots are sent to Higgsfield.
+descriptions of the shots (plus your reference photos) are sent to Google, or to Higgsfield when it is used as backup.
 
-**Both accounts must be connected (step A4) before you can edit a video.**
+**ElevenLabs and Google must be connected (step A4) before you can edit a video.**
 
 ---
 
@@ -95,10 +97,11 @@ You receive the editor in one of two ways. Follow the one that matches.
 
    (The `.claude` folder is hidden normally; the steps above open it directly.)
 
-### A4. Connect ElevenLabs and Higgsfield (API keys)
+### A4. Connect ElevenLabs, Google and Higgsfield (API keys)
 
 The editor uses your own accounts, so it needs your own keys. Keys are like passwords:
-never share them, never paste them into the Claude chat. You need **both** before editing.
+never share them, never paste them into the Claude chat. ElevenLabs and Google are required;
+Higgsfield is an optional backup.
 
 **ElevenLabs key**
 1. Sign in at **elevenlabs.io**.
@@ -106,7 +109,15 @@ never share them, never paste them into the Claude chat. You need **both** befor
 3. Give it a name, set **Speech to Text** to **Access**, leave the rest, and click **Create Key**.
 4. Copy the key (it starts with `sk_`). It is only shown once.
 
-**Higgsfield key**
+**Google AI Studio key** (Nano Banana Pro images and AI video)
+1. Go to **aistudio.google.com** and sign in with your Google account.
+2. Click **Get API key** and create a key. Copy it.
+3. Turn on **billing** for the key's project (AI Studio shows a link to set up billing),
+   and set a **monthly spending limit** so costs can never run away.
+4. Typical cost: about $0.14 per AI image and about $0.76 per 6-second AI video clip.
+   Claude always shows the estimate and waits for your OK before generating.
+
+**Higgsfield key** (optional backup)
 
 You use your existing Higgsfield account; the API part is managed in the **Higgsfield Console**.
 1. Go to **console.higgsfield.ai** and sign in with your Higgsfield account.
@@ -126,7 +137,8 @@ You use your existing Higgsfield account; the API part is managed in the **Higgs
 4. Paste each value right after its `=` sign, with no spaces:
    ```
    ELEVENLABS_API_KEY=sk_your_elevenlabs_key
-   HIGGSFIELD_API_KEY=your_higgsfield_key
+   GEMINI_API_KEY=your_google_ai_studio_key
+   HIGGSFIELD_API_KEY=your_higgsfield_key   (optional)
    ```
    Leave `PEXELS_API_KEY=` empty (it's an optional extra).
 5. Save and close.
@@ -135,13 +147,17 @@ You use your existing Higgsfield account; the API part is managed in the **Higgs
 
 1. Make a folder for your videos, for example `Documents\Aklilu Videos`.
 2. Inside it, make a folder called **`raw`**. Your unedited videos go in `raw`.
+   Also make a folder called **`reference_photos`** next to `raw`, and put 10 to 30 photos
+   in it of people who look like your audience (Eritrean, Ethiopian, East African; a mix of
+   men and women and ages). Every AI image uses them so the people look like your viewers.
+   Only use photos you have the right to use, and no photos of children.
 3. Open the Claude app, click the **Code** tab, and start a new session with
    **Aklilu Videos** as the folder (click the folder name at the bottom of the message
    box and choose **Aklilu Videos**). This folder is your "project" in Claude Code.
 4. Type:
    > Check the Tigrinya video editor setup
 5. Claude runs the checks and tells you if anything is missing (Python, ffmpeg, fonts,
-   the ElevenLabs key, the Higgsfield key). The key checks cost nothing. When Claude asks permission to run a command, click **Allow**.
+   the ElevenLabs key, the Google key, and the Higgsfield key if you use it). The key checks cost nothing. When Claude asks permission to run a command, click **Allow**.
    When it says **"All set"**, you are ready.
 
 ---
@@ -171,7 +187,7 @@ Claude then works through these steps, telling you as it goes:
 | 2. Understand | Claude reads what you say and finds your main points, examples, numbers and summary. |
 | 3. Tighten | Long pauses are shortened so the video flows. |
 | 4. Plan | Title card, your name bar, chapter cards, key numbers, key sentence, recap. |
-| 5. Footage | Claude plans the shots. People shots (East African, Eritrean, Ethiopian) are generated with Higgsfield: **Claude first tells you how many clips and the estimated cost, and waits for your OK.** Shots of objects and places (money, food, ports, offices) come from a free stock library. Claude looks at every clip and rejects bad ones. |
+| 5. Footage | Claude plans the shots. People shots (East African, Eritrean, Ethiopian) are generated with Google: mostly Nano Banana Pro images, plus up to 3 short video clips for key moments, all guided by your reference photos. **Claude first tells you how many images and clips and the estimated cost, and waits for your OK.** Higgsfield is used only as a backup. Shots of objects and places (money, food, ports, offices) come from a free stock library. Claude looks at every clip and rejects bad ones. |
 | 6. Preview | Claude makes preview pictures of each part, checks them, and shows you. |
 | 7. Render | The full video is made in your brand style, with quiet music and the end screen. |
 
@@ -222,15 +238,15 @@ If you start a new session for changes, name the video: *"Make a v2 of my video
 
 **Does:** your brand font (Geez Able) and blue `#0172F2`, title card, name bar, chapter
 cards, end screen with subscribe / aklilu.co / your handle, pause tightening, gentle zooms,
-AI footage of East African people (Higgsfield) and stock footage matched to what you say, key numbers, recap list, sound levelling, quiet
+AI images and clips of East African people (Google, guided by your reference photos; Higgsfield as backup) and stock footage matched to what you say, key numbers, recap list, sound levelling, quiet
 music, fixed spellings (ኣኽሊሉ, ቢዝነስ, ዩጋንዳ, ትምህርቲ).
 
 **Doesn't (yet):** vertical / Shorts format, full word-by-word captions, your logo or
 watermark (send the files and they can be added), your own archive footage (planned:
 put clips in a folder and ask Claude to use them).
 
-**Footage of people** is generated with Higgsfield, so it can show people who look like
-your audience. It is AI-made: Claude checks each clip and rejects anything that looks
+**Footage of people** is generated with Google's Nano Banana Pro, guided by your
+reference photos, so it shows people who look like your audience. It is AI-made: Claude checks each clip and rejects anything that looks
 unnatural, but please watch for anything that looks wrong and ask for a replacement.
 
 ---
@@ -239,10 +255,11 @@ unnatural, but please watch for anything that looks wrong and ask for a replacem
 
 - **ElevenLabs:** transcription uses credits for each minute of video. Check your usage
   at elevenlabs.io (top-right menu > Usage). Changes and re-renders cost nothing.
-- **Higgsfield:** each generated clip is paid from your Higgsfield API balance. Claude
-  always shows the estimated cost and waits for your OK before generating. You can say
-  "use fewer generated clips" or "use stills instead of videos" to spend less. Check
-  spending at console.higgsfield.ai.
+- **Google (AI images and clips):** about $0.14 per image and about $0.76 per 6-second
+  clip, billed to your Google AI Studio account. Claude always shows the estimated cost
+  and waits for your OK before generating. Say "use fewer clips" or "only images" to spend
+  less. Your monthly spending limit in Google is a second safety net.
+- **Higgsfield (backup only):** paid from your Higgsfield API balance, only when used.
 - **Free stock footage and the music:** free, including for commercial use.
 - **Claude:** included in your Claude plan; long sessions count toward your plan's usage.
 
@@ -255,12 +272,20 @@ unnatural, but please watch for anything that looks wrong and ask for a replacem
 | Claude doesn't seem to know the editor | Check the folder is exactly `.claude/skills/tigrinya-video-editor` with `SKILL.md` directly inside. Restart the Claude app. |
 | "ffmpeg not found" or "Python not found" | Do step A2 again, then restart the Claude app. |
 | "ElevenLabs rejected the key" | Make a new key with Speech to Text access (step A4) and paste it into `.env`. |
+| "Google rejected the API key" | Check `GEMINI_API_KEY` in `.env` (whole key, no spaces), or create a new key in AI Studio. |
+| "Google quota or spending limit reached" / "billing is not enabled" | Turn on billing or raise the monthly limit in Google AI Studio. Or ask Claude to use Higgsfield for this video. |
+| "No reference photos found" | Create the `reference_photos` folder next to `raw` and add photos (step A5). |
 | "Higgsfield rejected the key" | Check the key in `.env` (whole key, no spaces). If unsure, create a new key in the Console. |
 | "Higgsfield API balance is too low" | Add funds to the API balance at console.higgsfield.ai, then ask Claude to continue. |
 | Wrong Tigrinya word on screen | Tell Claude the correct word: *"On the chapter card, write ... instead of ..."* |
 | A stock clip doesn't fit | Tell Claude: *"Replace the clip at 0:45 with something about ..."* |
 | The render stopped | Ask Claude: *"Continue the render of my video"*. |
 | Anything else | Describe it to Claude in the session; it can read the error and fix most problems. |
+
+## Managing the connections yourself
+
+See **CONNECTIONS.md** in the editor folder: which service does what, where each key
+and setting lives, prices, and how to change models or limits.
 
 ## Updating the editor
 

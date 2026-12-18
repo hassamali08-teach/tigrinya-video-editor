@@ -1,6 +1,6 @@
 ---
 name: tigrinya-video-editor
-description: Edit Aklilu's Tigrinya (Ge'ez script) talking-head videos into finished YouTube videos in the Aklilu brand style. Use when the user asks to edit, cut, polish or make a version of a raw video, to change an existing edit (v2, v3...), or to check/set up the video editor. Transcribes with ElevenLabs, tightens pauses, adds AI footage of East African people (Higgsfield) and stock footage, title/chapter cards, name bar, key numbers and end screen, renders with ffmpeg.
+description: Edit Aklilu's Tigrinya (Ge'ez script) talking-head videos into finished YouTube videos in the Aklilu brand style. Use when the user asks to edit, cut, polish or make a version of a raw video, to change an existing edit (v2, v3...), or to check/set up the video editor. Transcribes with ElevenLabs, tightens pauses, adds AI footage of East African people (Google Nano Banana Pro images and image-to-video, Higgsfield as backup) and stock footage, title/chapter cards, name bar, key numbers and end screen, renders with ffmpeg.
 ---
 
 # Tigrinya video editor (Aklilu channel)
@@ -59,29 +59,43 @@ the time on concrete things he mentions, counters for key numbers, a callout for
 sentence, a recap list for his summary. Use SOURCE times from `segments.py --words`.
 Short on-screen Tigrinya only, spelled the Eritrean way.
 
-## 4. Footage: Higgsfield for people, free stock for objects, and music
+## 4. Footage: Google AI for people, free stock for objects, and music
 
-**People shots come from Higgsfield** (AI-generated, so they can match the audience:
-Eritrean / Ethiopian / East African people, see editing-rules.md). Write
-`<project>/jobs.json` with one job per people shot (see `scripts/generate.py` for the
-format). Prompts must be specific and photorealistic: who (e.g. "Eritrean man in his
-40s"), doing what, where (Asmara café, Kampala market, European office, diaspora home),
-light and camera ("slow push-in, shallow depth of field"). Never a real, named person.
-Use `"kind": "video"` (5 s) for moving shots, `"kind": "image"` for stills (cheaper).
+**People shots are generated with Google** (default provider, settings in
+`config/brand.json` -> `visuals`):
+- **Images: Nano Banana Pro.** Use for most visuals. About $0.14 each.
+- **Video: image to video** (`google_video_model`, currently Gemini Omni Flash, because
+  Google retired Veo 3.1 from AI Studio keys). Nano Banana Pro makes the starting frame,
+  then the video model animates it. About $0.60-0.80 per 6-second clip, so **use video
+  only for a few key shots** (max `max_video_clips_per_video`, default 3 per edit).
+- **Every Google request uses his reference photos** (folder `reference_photos` next to
+  `raw`, or the folder set in brand.json). They guide the look (Eritrean, Ethiopian, East
+  African, brown skin); the prompt tells the model to create new people, not copy them.
+  If the folder is missing, ask him for it; don't generate people without it.
 
-Generation costs money from his Higgsfield API balance, so first:
+Write `<project>/jobs.json` (format at the top of `scripts/generate.py`): one job per
+shot, `"kind": "image"` (default) or `"kind": "video"`. Prompts must be specific and
+photorealistic: who ("Eritrean man in his 40s"), doing what, where (Asmara café, Kampala
+market, European office, diaspora home), light and camera. Never a real, named person.
+Don't ask for text in the image: titles and labels are added by the renderer in his
+font and colours.
+
+Generation costs money, so first:
 ```
 python "SKILL/scripts/generate.py" estimate "<project>" jobs.json
 ```
-Tell him the number of clips and the estimated total, and **wait for his OK** before
-generating (a once-per-video OK is enough; for revisions, ask again if new clips are
-needed). Then:
+Tell him the number of images and videos and the estimated total, and **wait for his
+OK** (once per video is enough; for revisions ask again if new items are needed). Then:
 ```
 python "SKILL/scripts/generate.py" run "<project>" jobs.json
 ```
-**Look at `<project>/stock/generated.jpg`.** Reject and regenerate (new id, improved
-prompt) anything uncanny: wrong hands or faces, unnatural skin tones, garbled text,
-wrong flags. Clip ids are `hf_<id>`.
+**Look at `<project>/stock/generated.jpg`.** Reject and regenerate (new id, better prompt)
+anything uncanny: wrong hands or faces, lightened or grey skin, garbled text, wrong flags,
+or a face that copies someone in the reference photos. Clip ids are `g_<id>`.
+
+**Backup: Higgsfield.** If Google fails (key, quota, spending limit, model unavailable)
+or he asks for it, add `--provider higgsfield` to the same two commands (no reference
+photos; clip ids `hf_<id>`). Tell him which provider was used.
 
 **Objects, places and things without faces** (money, documents, food, buildings,
 ports, screens) come from the free stock library, no cost:
@@ -94,8 +108,8 @@ fit; ignore any with the wrong people. Then download them and the music:
 python "SKILL/scripts/stock.py" get "<project>" mk_123 mk_456
 python "SKILL/scripts/stock.py" music "<project>"
 ```
-Check each clip's printed length against its `ss` and time on screen (Higgsfield
-videos are about 5 s, generated stills are 6 s).
+Check each clip's printed length against its `ss` and time on screen (generated stills
+are 6 s, Google videos 3-10 s as requested, Higgsfield videos about 5 s).
 
 ## 5. Preview, then render
 
@@ -133,8 +147,9 @@ spelling for all future text in that video.
 ## Rules
 
 - Never print, log or commit API keys. Never send his video or transcript anywhere
-  except ElevenLabs (transcription). Only text prompts go to Higgsfield.
-- Never generate with Higgsfield without his OK on the estimated cost.
+  except ElevenLabs (transcription). Only text prompts (plus his reference photos, for Google)
+  go to the image/video services.
+- Never generate AI images or video without his OK on the estimated cost.
 - Don't re-transcribe unless asked (it costs credits). Reuse downloaded clips.
 - Don't delete his raw videos or earlier versions.
 - If a step fails, read the error, fix the cause, and say in one line what happened.

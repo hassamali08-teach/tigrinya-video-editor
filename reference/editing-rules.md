@@ -66,14 +66,17 @@ choose the calmer, cleaner option.
 
 ## Footage practicalities
 
-- **People:** generate them with Higgsfield (`generate.py`). Name the group in every
-  prompt (Eritrean, Ethiopian, Habesha, East African) plus age, clothing, action, place
-  and light. Modern everyday clothes unless the topic is traditional; mix men and women,
-  ages, Christian and Muslim settings. Never a real or named person.
+- **People:** generate them with Google (`generate.py`, Nano Banana Pro for images, image
+  to video for a few key shots), which always uses his reference photos. Higgsfield is the
+  backup. Name the group in every prompt (Eritrean, Ethiopian, Habesha, East African)
+  plus age, clothing, action, place and light. Modern everyday clothes unless the topic is
+  traditional; mix men and women, ages, Christian and Muslim settings. Never a real or
+  named person, and never copy a face from the reference photos.
+- Mostly images, few videos: images are about $0.14, a 6 s video about $0.60-0.80.
 - AI people must look real: natural brown skin (not lightened, not grey), correct hair
   texture, normal hands. Reject and regenerate anything uncanny or with any lettering.
 - **Objects and places without faces:** free stock (`stock.py`, Mixkit; Pexels if a key
   is set). Look at every contact sheet before choosing; ignore results with the wrong people.
-- Mixkit and Pexels footage is free for commercial use without credit. Higgsfield costs
-  money per generation: always estimate first and get the user's OK.
+- Mixkit and Pexels footage is free for commercial use without credit. Google and
+  Higgsfield cost money per generation: always estimate first and get the user's OK.
 - Default music: Mixkit track 623 (approved by the client), quiet under the voice.
